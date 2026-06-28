@@ -116,8 +116,12 @@ public:
     {
         total_.fetch_add(1, std::memory_order_relaxed);
         sum_us_.fetch_add(us, std::memory_order_relaxed);
-        if (us > peak_us_.load(std::memory_order_relaxed))
-            peak_us_.store(us, std::memory_order_relaxed);
+        // CAS loop: atomically update peak only when us exceeds the current value.
+        // A plain load+store would race between threads on the read-modify-write.
+        auto current_peak = peak_us_.load(std::memory_order_relaxed);
+        while (us > current_peak &&
+               !peak_us_.compare_exchange_weak(current_peak, us, std::memory_order_relaxed)) {
+        }
         for (std::size_t i = 0; i < BOUNDS.size(); ++i) {
             if (us < BOUNDS[i]) {
                 buckets_[i].fetch_add(1, std::memory_order_relaxed);
@@ -482,7 +486,21 @@ static void fetch_and_print_leaderboard(const couchbase::collection& col, const 
 auto
 main() -> int
 {
-    const auto cfg = Config::from_env();
+    Config cfg;
+    try {
+        cfg = Config::from_env();
+    } catch (const std::exception& e) {
+        fmt::print("ERROR: invalid configuration from environment: {}\n", e.what());
+        return 1;
+    }
+    if (cfg.num_players == 0) {
+        fmt::print("ERROR: CB_NUM_PLAYERS must be greater than 0\n");
+        return 1;
+    }
+    if (cfg.num_threads == 0) {
+        fmt::print("ERROR: CB_NUM_THREADS must be greater than 0\n");
+        return 1;
+    }
 
     fmt::print("╔══════════════════════════════════════════════════════╗\n");
     fmt::print("║        Couchbase C++ High-Performance Leaderboard    ║\n");
