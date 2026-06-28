@@ -25,8 +25,8 @@ if(NOT TARGET spdlog::spdlog)
     spdlog
     VERSION
     1.15.0
-    GITHUB_REPOSITORY
-    "gabime/spdlog"
+    URL
+    "https://github.com/gabime/spdlog/archive/refs/tags/v1.15.0.tar.gz"
     EXCLUDE_FROM_ALL ON
     SYSTEM NO
     OPTIONS
@@ -80,8 +80,8 @@ if(NOT TARGET Microsoft.GSL::GSL)
     gsl
     VERSION
     4.0.0
-    GITHUB_REPOSITORY
-    "microsoft/gsl"
+    URL
+    "https://github.com/microsoft/GSL/archive/refs/tags/v4.0.0.tar.gz"
     EXCLUDE_FROM_ALL ON
     SYSTEM NO
     OPTIONS
@@ -96,12 +96,10 @@ if(NOT TARGET hdr_histogram_static)
   cpmaddpackage(
     NAME
     hdr_histogram
-    GIT_TAG
-    0.11.8
     VERSION
     0.11.8
-    GITHUB_REPOSITORY
-    "HdrHistogram/HdrHistogram_c"
+    URL
+    "https://github.com/HdrHistogram/HdrHistogram_c/archive/refs/tags/0.11.8.tar.gz"
     EXCLUDE_FROM_ALL ON
     SYSTEM NO
     OPTIONS
@@ -118,12 +116,10 @@ if(NOT TARGET llhttp::llhttp)
   cpmaddpackage(
     NAME
     llhttp
-    GIT_TAG
-    release/v9.3.0
     VERSION
     9.3.0
-    GITHUB_REPOSITORY
-    "nodejs/llhttp"
+    URL
+    "https://github.com/nodejs/llhttp/archive/refs/tags/release/v9.3.0.tar.gz"
     EXCLUDE_FROM_ALL ON
     SYSTEM NO
     OPTIONS
@@ -139,12 +135,10 @@ if(NOT TARGET snappy)
   cpmaddpackage(
     NAME
     snappy
-    GIT_TAG
-    1.2.2
     VERSION
     1.2.2
-    GITHUB_REPOSITORY
-    "google/snappy"
+    URL
+    "https://github.com/google/snappy/archive/refs/tags/1.2.2.tar.gz"
     EXCLUDE_FROM_ALL ON
     SYSTEM NO
     OPTIONS
@@ -166,12 +160,10 @@ if(NOT TARGET taocpp::json)
   cpmaddpackage(
     NAME
     json
-    GIT_TAG
-    1.0.0-beta.14
     VERSION
     1.0.0-beta.14
-    GITHUB_REPOSITORY
-    "taocpp/json"
+    URL
+    "https://github.com/taocpp/json/archive/refs/tags/1.0.0-beta.14.tar.gz"
     OPTIONS
     "CMAKE_C_VISIBILITY_PRESET hidden"
     "CMAKE_CXX_VISIBILITY_PRESET hidden"
@@ -195,12 +187,10 @@ if(NOT TARGET asio::asio)
   cpmaddpackage(
     NAME
     asio
-    GIT_TAG
-    asio-1-34-2
     VERSION
     1.34.2
-    GITHUB_REPOSITORY
-    "chriskohlhoff/asio"
+    URL
+    "https://github.com/chriskohlhoff/asio/archive/refs/tags/asio-1-34-2.tar.gz"
     EXCLUDE_FROM_ALL ON
     SYSTEM NO)
 endif()
