@@ -22,6 +22,7 @@ define_example(bulk_transactional_get_replace)
 define_example(game_server)
 define_example(async_game_server)
 define_example(distributed_mutex)
+define_example(high_perf_leaderboard)
 
 macro(define_asio_example name)
   add_executable(${name} ${name}.cxx)
